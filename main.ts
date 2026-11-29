@@ -14,11 +14,11 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Deterministic work budgets (search nodes; identical run to run).
 const BUDGET = 12_000_000;          // first-solution search in the main view
-const DESCENT_MAIN = [3_000_000, 15_000_000, 50_000_000, 50_000_000];
-const VIEW_TRIES = 15;               // other views tried per instance
-const VIEW_BUDGET = 15_000_000;      // per-view first-solution budget
-const VIEW_DESCENT = [15_000_000, 40_000_000];
-const TOTAL_NODES = 1_600_000_000;  // deterministic wall bound: each instance gets TOTAL_NODES / 10
+const DESCENT_MAIN = [3_000_000, 12_000_000, 25_000_000, 25_000_000];
+const VIEW_TRIES = 8;               // other views tried per instance
+const VIEW_BUDGET = 4_000_000;      // per-view first-solution budget
+const VIEW_DESCENT = [6_000_000, 15_000_000];
+const TOTAL_NODES = 800_000_000;  // deterministic wall bound: each instance gets TOTAL_NODES / 10
 let remaining = 0;
 
 function spend(n) { remaining -= n; }
