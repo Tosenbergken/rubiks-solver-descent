@@ -27,6 +27,12 @@ for (const id of readdirSync(I).sort()) {
   // 1. first solution of <= 22 moves (as the house baseline answers)
   let { moves, nodes: firstNodes } = solve(cube, { maxLength: 22, first: true, nodes: BUDGET });
   remaining -= firstNodes;
+  if (moves === null) {
+    // deterministic fallback: retry the first solution with an 8x node budget
+    const r0 = solve(cube, { maxLength: 22, first: true, nodes: BUDGET * 8 });
+    remaining -= r0.nodes;
+    moves = r0.moves;
+  }
   if (moves !== null) {
     // 2. descend: try strictly shorter lengths, escalating deterministic node budgets
     for (let step = 0, target = moves.length - 1;
