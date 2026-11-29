@@ -14,17 +14,18 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Deterministic work budgets (search nodes; identical run to run).
 const BUDGET = 12_000_000;          // first-solution search in the main view
-const DESCENT_MAIN = [3_000_000, 15_000_000, 80_000_000, 80_000_000];
+const DESCENT_MAIN = [3_000_000, 15_000_000, 50_000_000, 50_000_000];
 const VIEW_TRIES = 15;               // other views tried per instance
 const VIEW_BUDGET = 15_000_000;      // per-view first-solution budget
 const VIEW_DESCENT = [15_000_000, 40_000_000];
-const TOTAL_NODES = 2_000_000_000;  // deterministic wall bound for the whole set
-let remaining = TOTAL_NODES;
+const TOTAL_NODES = 1_600_000_000;  // deterministic wall bound: each instance gets TOTAL_NODES / 10
+let remaining = 0;
 
 function spend(n) { remaining -= n; }
 
 initTables();
 for (const id of readdirSync(I).sort()) {
+  remaining = TOTAL_NODES / 10; // fair per-instance share, unused share not carried
   const cube = Cube.fromFacelets(readFileSync(join(I, id, 'cube.txt'), 'utf8').trim());
   if (cube === null) throw new Error(`${id}/cube.txt names no cube`);
 
